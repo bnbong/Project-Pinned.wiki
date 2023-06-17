@@ -1,0 +1,134 @@
+# Branch 전략
+![Alt text](https://miro.medium.com/v2/resize%3Afit%3A1400/format%3Awebp/1%2AdRtIbjRK64BCbXzT7f_rPw.png)
+Project-pinned 프로젝트는 위와 같은 git branching 전략을 준용합니다.
+
+## 'main' branch
+
+버저닝 스프린트는 추후 추가 및 공지 예정.
+
+예를 들어 version 0.1을 개발하고 있는 상황이라고 가정할 때,
+
+모든 기능 관련 개발은 dev branch에서 작업이 된다. ***절대 remote main branch에 변경 사항을 바로 Commit해서는 안된다.***
+
+모든 커밋은 해당 스프린트의 버전이 들어간 git tag를 활용하여 커밋 및 PUSH를 한다.
+
+```
+# Remote의 dev branch에 로컬 작업 내용을 푸시하는 상황
+
+~~ 변경 사항을 stash에 올린 후,
+$ git commit -m "작업내용"
+$ git tag v0.1 <방금 올린 commit의 hash 코드. ex) 6e0ab54>
+$ git push origin dev
+```
+
+버전이 부여된 스프린트 개발과정이 종료되면 remote의 dev branch에서 remote의 main branch로 PR을 보낸 후
+
+검토 및 병합이 완료되면 해당 버전의 release를 github에 배포한다.
+
+## 'dev' branch
+
+모든 기능 관련 개발은 dev branch에서 작업이 된다.
+
+이때, 스프린트에서 메인으로 개발하고 있는 기능이 아니라 추가 기능을 개발하고자 할 때에는 feat이라는 branch를 생성해서 작업한다.
+
+dev branch에 업로드 되어 있는 각 커밋은 버전 태그가 반드시 붙어있어야 한다.
+
+## 'feat/<추가기능제목>' branch
+
+스프린트에서 메인으로 개발하는 기능이 아닌 추가 기능을 개발하고자 할 때 사용하는 branch이다.
+
+추가하고자하는 feature에 대해 간략한 제목을 branch 이름에 포함시켜야 한다.
+
+```
+# dev 스프린트 '회원 로그인 기능'을 구현하는 상황. OAuth2.0을 사용하여 소셜 로그인 기능을 추가하고 싶을 때,
+
+Remote Github repository에 feat/social_login branch 생성.
+$ ~ 작업 내용 stash & commit
+$ git push origin feat/social_login
+```
+
+추가 기능 개발이 끝나면 dev branch로 PR을 보낸다.
+
+feat branch에 업로드 되어 있는 각 커밋은 버전 태그가 반드시 붙어있어야 한다.
+
+## 'hotfix' branch
+
+main branch에서 바로 파생이 되는 branch로, 정말 심각한 변경사항을 적용하거나 혹은 문서 관련 update를 업로드하는 branch이다.
+
+문서 변경과 관련된 서술은 하단의 Documentation Contribution 에서 설명한다.
+
+# Commit 전략
+
+## 커밋 메시지 양식
+
+커밋 메시지는 업로드하는 커밋이 어떤 변경사항을 가졌는지 간단하게 설명할 수 있어야 한다.
+
+```
+# dev 스프린트 '회원 로그인 기능'을 구현하는 상황,
+
+~~ 변경 사항을 stash에 올린 후,
+$ git commit -m "로그인 validation check 기능 구현."
+```
+
+또한 커밋이 특정 이슈와 관련이 있는 커밋이라면 이슈 번호도 함께 포함해야 한다.
+
+이슈를 포함하고 있는 커밋은 다음과 같은 양식으로 작성한다: `작업내용 (#이슈번호)`
+
+```
+# commit message에 issue 번호 링크. 이때, 관련되어 있는 이슈 번호가 1번일 때,
+
+~~ 변경 사항을 stash에 올린 후,
+$ git commit -m "작업내용 (#1)"
+```
+
+## 버전 태그 생성
+
+버전이름이 들어간 tag를 생성할 때에 다음과 같은 명령어를 차례로 입력한다.
+
+```
+# 버전 0.2 태그를 만들고 remote에 push 할 때,
+
+$ git tag v0.2
+$ git push origin v0.2
+```
+
+Remote에 Push된 tag는 local환경에서도 사용할 수 있다.
+
+# PR 전략
+
+Github에서 PR을 보낼 때, 자동으로 .github 폴더의 PULL_REQUEST_TEMPLATE.md 양식이 적용된다.
+
+양식에 맞춰서 작성한 후, Create Pull Request 버튼을 누르면 원하는 branch로 PR을 보낼 수 있다.
+
+# Documentation Contribution
+기능 개발과 관련되지 않는 단순한 Documentation관련 변경사항을 업데이트하고 싶을 때,
+
+remote main branch에서 파생된 hotfix branch에 문서 변경사항을 업로드 한다.
+
+모든 문서 변경작업이 끝나면 remote hotfix branch에서 remote main branch로 PR을 보내면 된다.
+
+이때, 버전 체인지 로그 같은 버전과 직접적인 관련을 가진 문서를 제외한 나머지 문서에 대한 변경은 커밋 시 따로 버전 태그를 붙이지 않아도 된다.
+
+다만 버전과 직접적인 연관이 있는 문서라면 버전 태그를 반드시 붙여야 한다.
+
+# Coding Convention
+
+해당 프로젝트는 Pylint Linter와 Black Formatter를 사용하고 있다.
+
+프로젝트 소스 폴더의 setup.cfg파일에 저장되어 있는 linter configuration과 test configuration을 바탕으로 작업 및 테스트 환경이 정의된다.
+
+특정 소스코드를 작업하고 나면 터미널에 다음과 같이 입력하여 소스코드의 format을 통일시킨다.
+
+```
+# 소스코드를 변경하고 나서,
+
+$ black <변경한 소스코드 파일 이름.py>
+```
+
+# Issue 발행
+
+테스팅 과정 혹은 따로 추가하고 싶은 기능이나 오류 등을 발견하여 이슈를 발행하고 싶을 때에는 Github repository의 Issues 탭에서 발행한다.
+
+변경 혹은 보고하고 싶은 내용에 대해서 상세하게 기재한 후 이슈를 발행하면 된다.
+
+이슈 발행 시 팀원에게 반드시 이를 알려야한다.
