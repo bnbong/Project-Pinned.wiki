@@ -1,55 +1,55 @@
 # User Application
-## User login
+## User Login
 
 ```
 ```
 
-## JWT verify
+## JWT Verify
 
 ```
 ```
 
-## JWT refresh
+## JWT Refresh
 
 ```
 ```
 
-## User register
+## User Register
 
 ```
 ```
 
-## User search
+## User Search
 
 ```
 ```
 
-## Get user profile
+## Get User Profile
 
 ```
 ```
 
-## User delete
+## User Delete
 
 ```
 ```
 
-## User follow
+## Follow User
 
 ```
 ```
 
-## User unfollow
+## Unfollow User
 
 ```
 ```
 
-## Followers check
+## Followers Check
 
 ```
 ```
 
-## Followings check
+## Followings Check
 
 ```
 ```
@@ -75,23 +75,48 @@
 ```
 ```
 
+## Make Comment
+
+```
+```
+
+## Edit Comment
+
+```
+```
+
+## Delete Comment
+
+```
+```
+
+## Make Like
+
+```
+```
+
+## Delete Like
+
+```
+```
+
 # Landmark Application
-## Get 3 random landmark
+## Get 3 Random Landmarks
 
 ```
 ```
 
-## Search landmark
+## Search Landmark
 
 ```
 ```
 
-## Get posts at landmark
+## Get All Posts at Landmark
 
 ```
 ```
 
-## Get all likes at landmark
+## Get All Likes at Landmark
 
 ```
 ```
