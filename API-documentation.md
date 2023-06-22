@@ -1,6 +1,6 @@
 # User Application
 ## User Login
- > [POST] /
+ > [POST] /user/login
  - request
 
 ```
@@ -12,7 +12,7 @@
 ```
 
 ## JWT Verify
- > [POST] /
+ > [POST] /user/verify
  - request
 
 ```
@@ -24,7 +24,7 @@
 ```
 
 ## JWT Refresh
- > [POST] /
+ > [POST] /user/refresh
  - request
 
 ```
@@ -37,19 +37,7 @@
 
 
 ## User Register
- > [POST] /
- - request
-
-```
-```
-
- - response
-
-```
-```
-
-## User Search
- > [GET] /
+ > [POST] /user/register
  - request
 
 ```
@@ -61,7 +49,7 @@
 ```
 
 ## Get User Profile
- > [GET] /
+ > [GET] /user/{user_id}/profile
  - request
 
 ```
@@ -73,7 +61,7 @@
 ```
 
 ## Edit User Profile
- > [PUT] /
+ > [PUT] /user/{user_id}/profile
  - request
 
 ```
@@ -85,7 +73,7 @@
 ```
 
 ## User Delete
- > [DELETE] /
+ > [DELETE] /user/{user_id}
  - request
 
 ```
@@ -97,7 +85,7 @@
 ```
 
 ## Follow User
- > [POST] /
+ > [POST] /user/{user_id}/follow
  - request
 
 ```
@@ -109,7 +97,7 @@
 ```
 
 ## Unfollow User
- > [POST] /
+ > [POST] /user/{user_id}/unfollow
  - request
 
 ```
@@ -121,7 +109,7 @@
 ```
 
 ## Followers Check
- > [GET] /
+ > [GET] /user/{user_id}/followers
  - request
 
 ```
@@ -133,7 +121,7 @@
 ```
 
 ## Followings Check
- > [GET] /
+ > [GET] /user/{user_id}/followings
  - request
 
 ```
@@ -146,7 +134,7 @@
 
 # Post Application
 ## Make Post
- > [POST] /
+ > [POST] /post/{post_id}
  - request
 
 ```
@@ -157,8 +145,8 @@
 ```
 ```
 
-## Search Post
- > [GET] /
+## Get Post
+ > [GET] /post/{post_id}
  - request
 
 ```
@@ -170,7 +158,7 @@
 ```
 
 ## Edit Post
- > [PUT] /
+ > [PUT] /post/{post_id}
  - request
 
 ```
@@ -182,7 +170,7 @@
 ```
 
 ## Delete Post
- > [DELETE] /
+ > [DELETE] /post/{post_id}
  - request
 
 ```
@@ -194,7 +182,7 @@
 ```
 
 ## Make Comment
- > [POST] /
+ > [POST] /post/comment/{comment_id}
  - request
 
 ```
@@ -206,7 +194,7 @@
 ```
 
 ## Get Comment
- > [GET] /
+ > [GET] /post/comment/{comment_id}
  - request
 
 ```
@@ -218,7 +206,7 @@
 ```
 
 ## Edit Comment
- > [PUT] /
+ > [PUT] /post/comment/{comment_id}
  - request
 
 ```
@@ -230,7 +218,7 @@
 ```
 
 ## Delete Comment
- > [DELETE] /
+ > [DELETE] /post/comment/{comment_id}
  - request
 
 ```
@@ -242,7 +230,7 @@
 ```
 
 ## Make Like
- > [POST] /
+ > [POST] /post/{post_id}/like
  - request
 
 ```
@@ -254,7 +242,7 @@
 ```
 
 ## Get Likes
- > [GET] /
+ > [GET] /post/{post_id}/likes
  - request
 
 ```
@@ -266,7 +254,7 @@
 ```
 
 ## Delete Like
- > [DELETE] /
+ > [DELETE] /post/{post_id}/unlike
  - request
 
 ```
@@ -279,7 +267,7 @@
 
 # Landmark Application
 ## Get 3 Random Landmarks
- > [GET] /
+ > [GET] /landmark/recommends
  - request
 
 ```
@@ -291,7 +279,7 @@
 ```
 
 ## Search Landmark
- > [GET] /
+ > [GET] /landmark/{landmark_name}
  - request
 
 ```
@@ -303,7 +291,7 @@
 ```
 
 ## Get All Posts at Landmark
- > [GET] /
+ > [GET] /landmark/posts
  - request
 
 ```
@@ -315,7 +303,7 @@
 ```
 
 ## Get All Likes at Landmark
- > [GET] /
+ > [GET] /landmark/likes
  - request
 
 ```
