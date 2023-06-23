@@ -1,6 +1,6 @@
 # Branch 전략
 ![Alt text](https://miro.medium.com/v2/resize%3Afit%3A1400/format%3Awebp/1%2AdRtIbjRK64BCbXzT7f_rPw.png)
-Project-pinned 프로젝트는 위와 같은 git branching 전략을 준용합니다.
+Project-pinned 프로젝트는 위와 같은 git branching 전략을 준용한다.
 
 ## 'main' branch
 
