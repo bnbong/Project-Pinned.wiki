@@ -1,14 +1,29 @@
+모든 request, response form format은 JSON입니다.
+
 # User Application
 ## User Login
  > [POST] /user/login
  - request
 
 ```
+{
+    "email": string,
+    "password": string,
+}
 ```
 
  - response
 
 ```
+ > 200 OK
+{
+    "token": string,
+    "user": {
+        "user_name": string,
+        "email": string,
+        "profile_image": Object[Image],
+    }
+}
 ```
 
 ## JWT Verify
@@ -16,11 +31,23 @@
  - request
 
 ```
+{
+    "token": string
+}
 ```
 
  - response
 
 ```
+ > 200 OK
+{
+    "token": string,
+    "user": {
+        "user_name": string,
+        "email": string,
+        "profile_image": Object[Image],
+    }
+}
 ```
 
 ## JWT Refresh
@@ -28,11 +55,23 @@
  - request
 
 ```
+{
+    "token": string
+}
 ```
 
  - response
 
 ```
+ > 200 OK
+{
+    "token": string,
+    "user": {
+        "user_name": string,
+        "email": string,
+        "profile_image": Object[Image],
+    }
+}
 ```
 
 
@@ -41,11 +80,21 @@
  - request
 
 ```
+{
+    "user_name": string,
+    "email": string,
+    "password": string,
+}
 ```
 
  - response
 
 ```
+ > 200 OK
+{
+    "is_success": true,
+    "detail": register success,
+}
 ```
 
 ## Get User Profile
@@ -58,6 +107,13 @@
  - response
 
 ```
+ > 200 OK
+{
+    "user_name": string,
+    "profile_image": Object[Image],
+    "followers": int,
+    "followings": int,
+}
 ```
 
 ## Edit User Profile
@@ -65,11 +121,21 @@
  - request
 
 ```
+* user verify required,
+{
+    "user_name": string,
+    "profile_image": Object[Image],
+}
 ```
 
  - response
 
 ```
+ > 200 OK
+{
+    "is_success": true,
+    "detail": profile edit success,
+}
 ```
 
 ## User Delete
@@ -77,11 +143,17 @@
  - request
 
 ```
+* user verify required,
 ```
 
  - response
 
 ```
+ > 200 OK
+{
+    "is_success": true,
+    "detail": user deleted,
+}
 ```
 
 ## Follow User
@@ -89,11 +161,19 @@
  - request
 
 ```
+{
+    "user_id": string,
+}
 ```
 
  - response
 
 ```
+ > 200 OK
+{
+    "is_success": true,
+    "detail": user follow success,
+}
 ```
 
 ## Unfollow User
@@ -101,11 +181,19 @@
  - request
 
 ```
+{
+    "user_id": string
+}
 ```
 
  - response
 
 ```
+ > 200 OK
+{
+    "is_success": true,
+    "detail": user unfollow success,
+}
 ```
 
 ## Followers Check
@@ -118,6 +206,20 @@
  - response
 
 ```
+ > 200 OK
+{
+    "followers_list": [
+        {
+            "user_name": string,
+            "profile_image": Object[Image],
+        },
+        {
+            "user_name": string,
+            "profile_image": Object[Image],
+        },
+        ...
+    ]
+}
 ```
 
 ## Followings Check
@@ -130,6 +232,20 @@
  - response
 
 ```
+ > 200 OK
+{
+    "followings_list": [
+        {
+            "user_name": string,
+            "profile_image": Object[Image],
+        },
+        {
+            "user_name": string,
+            "profile_image": Object[Image],
+        },
+        ...
+    ]
+}
 ```
 
 # Post Application
@@ -143,6 +259,7 @@
  - response
 
 ```
+ > 200 OK
 ```
 
 ## Get Post
@@ -155,6 +272,7 @@
  - response
 
 ```
+ > 200 OK
 ```
 
 ## Edit Post
@@ -167,6 +285,7 @@
  - response
 
 ```
+ > 200 OK
 ```
 
 ## Delete Post
@@ -179,6 +298,7 @@
  - response
 
 ```
+ > 200 OK
 ```
 
 ## Make Comment
@@ -191,6 +311,7 @@
  - response
 
 ```
+ > 200 OK
 ```
 
 ## Get Comment
@@ -203,6 +324,7 @@
  - response
 
 ```
+ > 200 OK
 ```
 
 ## Edit Comment
@@ -215,6 +337,7 @@
  - response
 
 ```
+ > 200 OK
 ```
 
 ## Delete Comment
@@ -227,6 +350,7 @@
  - response
 
 ```
+ > 200 OK
 ```
 
 ## Make Like
@@ -239,6 +363,7 @@
  - response
 
 ```
+ > 200 OK
 ```
 
 ## Get Likes
@@ -251,6 +376,7 @@
  - response
 
 ```
+ > 200 OK
 ```
 
 ## Delete Like
@@ -263,6 +389,7 @@
  - response
 
 ```
+ > 200 OK
 ```
 
 # Landmark Application
@@ -276,6 +403,7 @@
  - response
 
 ```
+ > 200 OK
 ```
 
 ## Search Landmark
@@ -288,6 +416,7 @@
  - response
 
 ```
+ > 200 OK
 ```
 
 ## Get All Posts at Landmark
@@ -300,6 +429,7 @@
  - response
 
 ```
+ > 200 OK
 ```
 
 ## Get All Likes at Landmark
@@ -312,4 +442,5 @@
  - response
 
 ```
+ > 200 OK
 ```
