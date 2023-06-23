@@ -90,7 +90,7 @@
  - response
 
 ```
- > 200 OK
+ > 201 OK
 {
     "is_success": true,
     "detail": register success,
@@ -147,13 +147,13 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
  - request
 
 ```
-* user verify required,
+* user verification required,
 ```
 
  - response
 
 ```
- > 200 OK
+ > 204 OK
 {
     "is_success": true,
     "detail": user deleted,
@@ -275,7 +275,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
  - response
 
 ```
- > 200 OK
+ > 201 OK
 {
     "is_success": true,
     "detail": post success,
@@ -318,8 +318,12 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 
 ```
 {
-    "content": string,
-    "image_url": Object[Image]
+    "post_title": string,
+    "post_content": string,
+    "post_image": [
+        Object[Image],
+        ...
+    ],
 }
 ```
 
@@ -327,6 +331,23 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 
 ```
  > 200 OK
+{
+    "post_id": int,
+    "user_id": string,
+    "post_title": string,
+    "post_content": string,
+    "post_image": [
+        Object[Image],
+        Object[Image],
+        ...
+    ],
+    "post_location": string(optional),
+    "post_latitude": float,
+    "post_longitude": float,
+    "created_at": Datetime,
+    "likes": int,
+    "comments": int,
+}
 ```
 
 ## Delete Post
@@ -334,17 +355,22 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
  - request
 
 ```
+* user verification required.
 ```
 
  - response
 
 ```
- > 200 OK
+ > 204 OK
+{
+    "is_success": true,
+    "detail": post delete success,
+}
 ```
 
 ## Get Posts
 
-메인 페이지에 표시되는 유저 피드 게시물들을 불러올 때 사용되는 endpoint.
+메인 페이지에 표시되는 유저 피드 게시물들을 불러올 때 사용되는 endpoint.   
 trending, following, recommend 포스트들을 불러올 알고리즘 및 cache기능 구현 필요.
 
  > [GET] /post/feed
@@ -452,20 +478,27 @@ trending, following, recommend 포스트들을 불러올 알고리즘 및 cache�
 ```
 
 ## Make Comment
- > [POST] /post/comment/{comment_id}
+ > [POST] /post/{post_id}/comments
  - request
 
 ```
+{
+    "comment_content": string
+}
 ```
 
  - response
 
 ```
- > 200 OK
+ > 201 OK
+{
+    "is_success": true,
+    "detail": "comment create success",
+}
 ```
 
 ## Get Comment
- > [GET] /post/comment/{comment_id}
+ > [GET] /post/{post_id}/comments/{comment_id}
  - request
 
 ```
@@ -475,71 +508,117 @@ trending, following, recommend 포스트들을 불러올 알고리즘 및 cache�
 
 ```
  > 200 OK
+{
+    "user_name": string,
+    "comment_content": string,
+    "created_at": Datetime,
+}
+```
+
+## Get All Comments
+ > [GET] /post/{post_id}/comments
+ - request
+
+```
+```
+
+ - response
+
+```
+ > 200 OK
+{
+    "comments": [
+        {
+            "user_name": string,
+            "comment_content": string,
+            "created_at": Datetime,
+        },
+        {
+            "user_name": string,
+            "comment_content": string,
+            "created_at": Datetime,
+        },
+        ...
+    ]
+}
 ```
 
 ## Edit Comment
- > [PUT] /post/comment/{comment_id}
+ > [PUT] /post/{post_id}/comments/{comment_id}
  - request
 
 ```
+* user verification required.
+{
+    "comment_content": string,
+}
 ```
 
  - response
 
 ```
  > 200 OK
+{
+    "is_success": true,
+    "detail": "comment edit success"
+}
 ```
 
 ## Delete Comment
- > [DELETE] /post/comment/{comment_id}
+ > [DELETE] /post/{post_id}/comments/{comment_id}
  - request
 
 ```
+* user verification required.
 ```
 
  - response
 
 ```
- > 200 OK
+ > 204 OK
+{
+    "is_success": true,
+    "detail": "comment delete success"
+}
 ```
 
 ## Make Like
+
+**주의:like, likes 구분 잘하기**
+
  > [POST] /post/{post_id}/like
  - request
 
 ```
+* user verification required.
 ```
 
  - response
 
 ```
- > 200 OK
+ > 201 OK
+{
+    "is_success": true,
+    "detail": "post like success"
+}
 ```
 
-## Get Likes
- > [GET] /post/{post_id}/likes
+## Cancel Like
+ > [POST] /post/{post_id}/unlike
  - request
 
 ```
+* user verification required.
 ```
 
  - response
 
 ```
- > 200 OK
-```
-
-## Delete Like
- > [DELETE] /post/{post_id}/unlike
- - request
-
-```
-```
-
- - response
-
-```
- > 200 OK
+ > 204 OK
+{
+    "is_success": true,
+    "detail": "cancel post like success"
+}
 ```
 
 # Landmark Application
