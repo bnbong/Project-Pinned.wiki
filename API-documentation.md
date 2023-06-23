@@ -1,4 +1,4 @@
-모든 request, response form format은 JSON입니다.
+모든 request, response form format은 JSON이다.
 
 # User Application
 ## User Login
@@ -98,6 +98,10 @@
 ```
 
 ## Get User Profile
+
+여기서 사용되는 user_id는 1, 2, 3... 씩 늘어나는 autoincrease 속성을 가진 컬럼이 아니라
+as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
+
  > [GET] /user/{user_id}/profile
  - request
 
@@ -254,12 +258,28 @@
  - request
 
 ```
+{
+    "post_title": string,
+    "post_content": string,
+    "post_picture": [
+        Object[Image],
+        Object[Image],
+        ...
+    ],
+    "post_location": string(optional),
+    "post_latitude": float,
+    "post_longitude": float,
+}
 ```
 
  - response
 
 ```
  > 200 OK
+{
+    "is_success": true,
+    "detail": post success,
+}
 ```
 
 ## Get Post
@@ -273,6 +293,23 @@
 
 ```
  > 200 OK
+{
+    "post_id": int,
+    "user_id": string,
+    "post_title": string,
+    "post_content": string,
+    "post_image": [
+        Object[Image],
+        Object[Image],
+        ...
+    ],
+    "post_location": string(optional),
+    "post_latitude": float,
+    "post_longitude": float,
+    "created_at": Datetime,
+    "likes": int,
+    "comments": int,
+}
 ```
 
 ## Edit Post
@@ -280,6 +317,10 @@
  - request
 
 ```
+{
+    "content": string,
+    "image_url": Object[Image]
+}
 ```
 
  - response
@@ -299,6 +340,115 @@
 
 ```
  > 200 OK
+```
+
+## Get Posts
+
+메인 페이지에 표시되는 유저 피드 게시물들을 불러올 때 사용되는 endpoint.
+trending, following, recommend 포스트들을 불러올 알고리즘 및 cache기능 구현 필요.
+
+ > [GET] /post/feed
+ - request
+
+```
+```
+
+ - response
+
+```
+ > 200 OK
+{
+    "followed_posts": [
+        {
+            "post_id": int,
+            "user_id": string,
+            "post_title": string,
+            "post_content": string,
+            "post_image": [
+                Object[Image],
+                Object[Image],
+                ...
+            ],
+            "post_location": string(optional),
+            "post_latitude": float,
+            "post_longitude": float,
+            "created_at": Datetime,
+            "likes": int,
+            "comments": int,
+        },
+        ...
+    ],
+    "trending_posts": [
+        {
+            "post_id": int,
+            "user_id": string,
+            "post_title": string,
+            "post_content": string,
+            "post_image": [
+                Object[Image],
+                Object[Image],
+                ...
+            ],
+            "post_location": string(optional),
+            "post_latitude": float,
+            "post_longitude": float,
+            "created_at": Datetime,
+            "likes": int,
+            "comments": int,
+        },
+        ...
+    ],
+    "recommended_posts": [
+        {
+            "post_id": int,
+            "user_id": string,
+            "post_title": string,
+            "post_content": string,
+            "post_image": [
+                Object[Image],
+                Object[Image],
+                ...
+            ],
+            "post_location": string(optional),
+            "post_latitude": float,
+            "post_longitude": float,
+            "created_at": Datetime,
+            "likes": int,
+            "comments": int,
+        },
+        ...
+    ]
+}
+
+// Example response:
+
+{
+    "followed_posts": [
+        {
+            "post_id": 1,
+            "user_id": "as1qQWnD4lsAA",
+            "post_title": "post title",
+            "post_content": "post content",
+            "post_image": [
+                "http://example.com/media/images/post1.jpg"
+                ...
+            ],
+            "post_location": "name of location",
+            "post_latitude": "76.5",
+            "post_longitude": "123",
+            "created_at": "2022-10-10T14:48:00.000Z",
+            "likes": 100,
+            "comments": 50,
+        },
+        // more posts...
+    ],
+    "trending_posts": [
+        // similar structure as followed_posts...
+    ],
+    "recommended_posts": [
+        // similar structure as followed_posts...
+    ]
+}
 ```
 
 ## Make Comment
