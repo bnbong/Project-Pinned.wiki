@@ -136,7 +136,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
  - request
 
 ```
-* user verify required,
+* user verify required.
 {
     "user_name": string,
     "profile_image": Object[Image],
