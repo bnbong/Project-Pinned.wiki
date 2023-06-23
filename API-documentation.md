@@ -266,9 +266,9 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
         Object[Image],
         ...
     ],
-    "post_location": string(optional),
-    "post_latitude": float,
-    "post_longitude": float,
+    "landmark_name": string,
+    "landmark_latitude": float,
+    "landmark_longitude": float,
 }
 ```
 
@@ -303,9 +303,9 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
         Object[Image],
         ...
     ],
-    "post_location": string(optional),
-    "post_latitude": float,
-    "post_longitude": float,
+    "landmark_name": string,
+    "landmark_latitude": float,
+    "landmark_longitude": float,
     "created_at": Datetime,
     "likes": int,
     "comments": int,
@@ -341,9 +341,9 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
         Object[Image],
         ...
     ],
-    "post_location": string(optional),
-    "post_latitude": float,
-    "post_longitude": float,
+    "landmark_name": string,
+    "landmark_latitude": float,
+    "landmark_longitude": float,
     "created_at": Datetime,
     "likes": int,
     "comments": int,
@@ -395,9 +395,9 @@ trending, following, recommend 포스트들을 불러올 알고리즘 및 cache�
                 Object[Image],
                 ...
             ],
-            "post_location": string(optional),
-            "post_latitude": float,
-            "post_longitude": float,
+            "landmark_name": string,
+            "landmark_latitude": float,
+            "landmark_longitude": float,
             "created_at": Datetime,
             "likes": int,
             "comments": int,
@@ -415,9 +415,9 @@ trending, following, recommend 포스트들을 불러올 알고리즘 및 cache�
                 Object[Image],
                 ...
             ],
-            "post_location": string(optional),
-            "post_latitude": float,
-            "post_longitude": float,
+            "landmark_name": string,
+            "landmark_latitude": float,
+            "landmark_longitude": float,
             "created_at": Datetime,
             "likes": int,
             "comments": int,
@@ -435,9 +435,9 @@ trending, following, recommend 포스트들을 불러올 알고리즘 및 cache�
                 Object[Image],
                 ...
             ],
-            "post_location": string(optional),
-            "post_latitude": float,
-            "post_longitude": float,
+            "landmark_name": string,
+            "landmark_latitude": float,
+            "landmark_longitude": float,
             "created_at": Datetime,
             "likes": int,
             "comments": int,
@@ -459,9 +459,9 @@ trending, following, recommend 포스트들을 불러올 알고리즘 및 cache�
                 "http://example.com/media/images/post1.jpg"
                 ...
             ],
-            "post_location": "name of location",
-            "post_latitude": "76.5",
-            "post_longitude": "123",
+            "landmark_name": "name of location",
+            "landmark_latitude": "76.5",
+            "landmark_longitude": "123",
             "created_at": "2022-10-10T14:48:00.000Z",
             "likes": 100,
             "comments": 50,
@@ -633,10 +633,32 @@ trending, following, recommend 포스트들을 불러올 알고리즘 및 cache�
 
 ```
  > 200 OK
+{
+    "recommends": [
+        {
+            "landmark_name": string,
+            "landmark_latitude": float,
+            "landmark_longitude": float,
+            "landmark_thumbnail": Object[Image]
+        },
+        {
+            "landmark_name": string,
+            "landmark_latitude": float,
+            "landmark_longitude": float,
+            "landmark_thumbnail": Object[Image]
+        },
+        {
+            "landmark_name": string,
+            "landmark_latitude": float,
+            "landmark_longitude": float,
+            "landmark_thumbnail": Object[Image]
+        },
+    ]
+}
 ```
 
-## Search Landmark
- > [GET] /landmark/{landmark_name}
+## Get Landmark
+ > [GET] /landmark/{landmark_id}
  - request
 
 ```
@@ -646,10 +668,43 @@ trending, following, recommend 포스트들을 불러올 알고리즘 및 cache�
 
 ```
  > 200 OK
+{
+    "landmark_name": string,
+    "landmark_latitude": float,
+    "landmark_longitude": float,
+    "landmark_thumbnail": Object[Image],
+    "landmark_likes": int,
+    "landmark_posts": int,
+}
+```
+
+
+## Search Landmark
+ > [GET] /landmark/search
+ - request
+
+```
+{
+    "request_location_name": string
+}
+```
+
+ - response
+
+```
+ > 200 OK
+{
+    "landmark_name": string,
+    "landmark_latitude": float,
+    "landmark_longitude": float,
+    "landmark_thumbnail": Object[Image],
+    "landmark_likes": int,
+    "landmark_posts": int,
+}
 ```
 
 ## Get All Posts at Landmark
- > [GET] /landmark/posts
+ > [GET] /landmark/{landmark_id}/posts
  - request
 
 ```
@@ -659,17 +714,43 @@ trending, following, recommend 포스트들을 불러올 알고리즘 및 cache�
 
 ```
  > 200 OK
-```
-
-## Get All Likes at Landmark
- > [GET] /landmark/likes
- - request
-
-```
-```
-
- - response
-
-```
- > 200 OK
+{
+    "landmark_posts": [
+        {
+            "post_id": int,
+            "user_id": string,
+            "post_title": string,
+            "post_content": string,
+            "post_image": [
+                Object[Image],
+                Object[Image],
+                ...
+            ],
+            "landmark_name": string,
+            "landmark_latitude": float,
+            "landmark_longitude": float,
+            "created_at": Datetime,
+            "likes": int,
+            "comments": int,
+        },
+        {
+            "post_id": int,
+            "user_id": string,
+            "post_title": string,
+            "post_content": string,
+            "post_image": [
+                Object[Image],
+                Object[Image],
+                ...
+            ],
+            "landmark_name": string,
+            "landmark_latitude": float,
+            "landmark_longitude": float,
+            "created_at": Datetime,
+            "likes": int,
+            "comments": int,
+        },
+        ...
+    ]
+}
 ```
