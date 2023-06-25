@@ -29,7 +29,8 @@
 
 * id (Primary Key)
 * name (Unique)
-* location
+* location_lat
+* location_lon
 * image
 
 ## Likes
