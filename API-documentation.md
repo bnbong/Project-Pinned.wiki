@@ -8,7 +8,7 @@
 # User Application
 ## User Login
 유저의 로그인에 사용되는 API.
- > [POST] /user/login
+ > [POST] api/v1/user/login
  - request
 
 ```
@@ -34,7 +34,7 @@
 
 ## JWT Verify
 JWT(JSON Web Token)을 검증하는데 사용되는 API.
- > [POST] /user/verify
+ > [POST] api/v1/user/token/verify
  - request
 
 ```
@@ -59,7 +59,7 @@ JWT(JSON Web Token)을 검증하는데 사용되는 API.
 
 ## JWT Refresh
 JWT(JSON Web Token)을 새로 발급받을 때 사용하는 API.
- > [POST] /user/refresh
+ > [POST] api/v1/user/token/refresh
  - request
 
 ```
@@ -85,7 +85,7 @@ JWT(JSON Web Token)을 새로 발급받을 때 사용하는 API.
 
 ## User Register
 회원가입 시 사용되는 API.
- > [POST] /user/register
+ > [POST] api/v1/user/register
  - request
 
 ```
@@ -111,7 +111,7 @@ JWT(JSON Web Token)을 새로 발급받을 때 사용하는 API.
 여기서 사용되는 user_id는 1, 2, 3... 씩 늘어나는 autoincrease 속성을 가진 컬럼이 아니라
 as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 
- > [GET] /user/{user_id}/profile
+ > [GET] api/v1/user/{user_id}/profile
  - request
 
 ```
@@ -132,7 +132,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 ## Edit User Profile
 유저의 프로필을 수정하는데 사용되는 API.   
 본인의 프로필만 변경 가능함.
- > [PUT] /user/{user_id}/profile
+ > [PUT] api/v1/user/{user_id}/profile
  - request
 
 ```
@@ -156,7 +156,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 ## User Delete
 유저 탈퇴 시 사용되는 API.   
 본인 계정만 탈퇴 가능.
- > [DELETE] /user/{user_id}
+ > [DELETE] api/v1/user/{user_id}
  - request
 
 ```
@@ -175,7 +175,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 
 ## Follow User
 특정 유저를 팔로우 할 때 사용되는 API.
- > [POST] /user/{user_id}/follow
+ > [POST] api/v1/user/{user_id}/follow
  - request
 
 ```
@@ -196,7 +196,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 
 ## Unfollow User
 팔로우한 특정 유저를 언팔로우 할 때 사용되는 API.
- > [POST] /user/{user_id}/unfollow
+ > [POST] api/v1/user/{user_id}/unfollow
  - request
 
 ```
@@ -217,7 +217,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 
 ## Followers Check
 특정 유저의 팔로워를 확인할 때 사용되는 API.
- > [GET] /user/{user_id}/followers
+ > [GET] api/v1/user/{user_id}/followers
  - request
 
 ```
@@ -244,7 +244,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 
 ## Followings Check
 특정 유저가 팔로우한 계정들을 확인할 때 사용되는 API.
- > [GET] /user/{user_id}/followings
+ > [GET] api/v1/user/{user_id}/followings
  - request
 
 ```
@@ -272,7 +272,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 # Post Application
 ## Make Post
 Post를 작성할 때 사용되는 API.
- > [POST] /post/{post_id}
+ > [POST] api/v1/post/{post_id}
  - request
 
 ```
@@ -302,7 +302,7 @@ Post를 작성할 때 사용되는 API.
 
 ## Get Post
 특정 post를 불러올 때 사용되는 API.
- > [GET] /post/{post_id}
+ > [GET] api/v1/post/{post_id}
  - request
 
 ```
@@ -334,7 +334,7 @@ Post를 작성할 때 사용되는 API.
 ## Edit Post
 특정 게시물을 수정할 때 사용되는 API.   
 자신이 작성한 게시물만 수정 가능.
- > [PUT] /post/{post_id}
+ > [PUT] api/v1/post/{post_id}
  - request
 
 ```
@@ -374,7 +374,7 @@ Post를 작성할 때 사용되는 API.
 ## Delete Post
 특정 게시물을 삭제할 때 사용되는 API.   
 자신이 작성한 게시물만 삭제 가능.
- > [DELETE] /post/{post_id}
+ > [DELETE] api/v1/post/{post_id}
  - request
 
 ```
@@ -396,7 +396,7 @@ Post를 작성할 때 사용되는 API.
 메인 페이지에 표시되는 유저 피드 게시물들을 불러올 때 사용되는 API.   
 ***Backend -> trending, following, recommend 포스트들을 불러올 알고리즘 및 cache기능 구현 필요.***
 
- > [GET] /post/feed
+ > [GET] api/v1/post/feed
  - request
 
 ```
@@ -502,7 +502,7 @@ Post를 작성할 때 사용되는 API.
 
 ## Make Comment
 댓글을 작성할 때 사용되는 API.
- > [POST] /post/{post_id}/comments
+ > [POST] api/v1/post/{post_id}/comments
  - request
 
 ```
@@ -523,7 +523,7 @@ Post를 작성할 때 사용되는 API.
 
 ## Get Comment
 특정 댓글을 불러올 때 사용되는 API.
- > [GET] /post/{post_id}/comments/{comment_id}
+ > [GET] api/v1/post/{post_id}/comments/{comment_id}
  - request
 
 ```
@@ -542,7 +542,7 @@ Post를 작성할 때 사용되는 API.
 
 ## Get All Comments
 특정 게시물에 작성된 모든 댓글들을 불러올 때 사용되는 API.
- > [GET] /post/{post_id}/comments
+ > [GET] api/v1/post/{post_id}/comments
  - request
 
 ```
@@ -572,7 +572,7 @@ Post를 작성할 때 사용되는 API.
 ## Edit Comment
 특정 댓글을 수정할 때 사용되는 API.   
 자신이 작성한 댓글만 수정 가능.
- > [PUT] /post/{post_id}/comments/{comment_id}
+ > [PUT] api/v1/post/{post_id}/comments/{comment_id}
  - request
 
 ```
@@ -595,7 +595,7 @@ Post를 작성할 때 사용되는 API.
 ## Delete Comment
 특정 댓글을 삭제할 때 사용되는 API.   
 자신이 작성한 댓글만 삭제 가능.
- > [DELETE] /post/{post_id}/comments/{comment_id}
+ > [DELETE] api/v1/post/{post_id}/comments/{comment_id}
  - request
 
 ```
@@ -615,7 +615,7 @@ Post를 작성할 때 사용되는 API.
 ## Make Like
 자신이 특정 게시물에 좋아요를 누를 때 사용되는 API.
 
- > [POST] /post/{post_id}/like
+ > [POST] api/v1/post/{post_id}/like
  - request
 
 ```
@@ -634,7 +634,7 @@ Post를 작성할 때 사용되는 API.
 
 ## Cancel Like
 특정 게시물에 눌렀던 좋아요를 취소할 때 사용하는 API.
- > [POST] /post/{post_id}/unlike
+ > [POST] api/v1/post/{post_id}/unlike
  - request
 
 ```
@@ -654,7 +654,7 @@ Post를 작성할 때 사용되는 API.
 # Landmark Application
 ## Get 3 Random Landmarks
 랜덤한 3개의 랜드마크의 이름, 썸네일, 위치를 띄울 때 사용되는 API.
- > [GET] /landmark/recommends
+ > [GET] api/v1/landmark/recommends
  - request
 
 ```
@@ -690,7 +690,7 @@ Post를 작성할 때 사용되는 API.
 
 ## Get Landmark
 특정 랜드마크의 정보(게시물 수, 좋아요 수 포함)를 불러오는 API.
- > [GET] /landmark/{landmark_id}
+ > [GET] api/v1/landmark/{landmark_id}
  - request
 
 ```
@@ -713,7 +713,7 @@ Post를 작성할 때 사용되는 API.
 
 ## Search Landmark
 특정 랜드마크를 검색할 때 사용되는 API.
- > [GET] /landmark/search
+ > [GET] api/v1/landmark/search
  - request
 
 ```
@@ -738,7 +738,7 @@ Post를 작성할 때 사용되는 API.
 
 ## Get All Posts at Landmark
 특정 랜드마크에 pin 되어 있는 게시물들을 불러올 때 사용되는 API.
- > [GET] /landmark/{landmark_id}/posts
+ > [GET] api/v1/landmark/{landmark_id}/posts
  - request
 
 ```
