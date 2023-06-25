@@ -146,3 +146,22 @@ $ black <변경한 소스코드 파일 이름.py>
 변경 혹은 보고하고 싶은 내용에 대해서 상세하게 기재한 후 이슈를 발행하면 된다.
 
 이슈 발행 시 팀원에게 반드시 이를 알려야한다.
+
+# DB Schema 수정 사항 반영
+```
+# Django Application의 models.py를 변경하여 DB에 반영할 때,
+
+$ black <Django app 디렉토리>/models.py
+$ cd ~<manage.py가 있는 폴더>
+$ python manage.py makemigrations <Schema가 변경된 Django application 이름>
+$ docker exec -it "project-pinned-web-1" python project_pinned/manage.py migrate // 이때, docker의 postgreSQL DB 컨테이너 "project-pinned-db-1"이 실행중인 상태이어야 한다.
+
+# DB에 새로 정의한 schema가 잘 반영되었는지 확인
+
+$ docker exec -it project-pinned-db-1 bin/bash //db 컨테이너로 접속 (with bash terminal)
+$ psql -U pinned -d pinned_db //docker compose 파일에 정의한 postgreSQL user와 db로 바로 접속.
+$ \dt // 모든 table 출력
+$ SELECT * FROM <변경한 table 이름> // 변경한 table의 모든 row 출력.
+$ 이하 직접 확인하고 싶은 컬럼, 테이블은 SQL 명령어를 통해 직접 확인.
+```
+
