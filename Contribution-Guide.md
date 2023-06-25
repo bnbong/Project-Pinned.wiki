@@ -114,6 +114,8 @@ Github에서 PR을 보낼 때, 자동으로 .github 폴더의 PULL_REQUEST_TEMPL
 
 양식에 맞춰서 작성한 후, Create Pull Request 버튼을 누르면 원하는 branch로 PR을 보낼 수 있다.
 
+PR내용을 작성하고 나면 적절한 Assignees를 선택하고, Reviewers에 bnbong(이준혁)을 할당하거나 개인적으로 PR을 올렸다고 연락한다.
+
 # Documentation Contribution
 기능 개발과 관련되지 않는 단순한 Documentation관련 변경사항을 업데이트하고 싶을 때,
 
