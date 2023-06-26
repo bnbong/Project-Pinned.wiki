@@ -25,7 +25,7 @@
 {
     "token": string,
     "user": {
-        "user_name": string,
+        "username": string,
         "email": string,
         "profile_image": Object[Image],
     }
@@ -50,7 +50,7 @@ JWT(JSON Web Token)을 검증하는데 사용되는 API.
 {
     "token": string,
     "user": {
-        "user_name": string,
+        "username": string,
         "email": string,
         "profile_image": Object[Image],
     }
@@ -75,7 +75,7 @@ JWT(JSON Web Token)을 새로 발급받을 때 사용하는 API.
 {
     "token": string,
     "user": {
-        "user_name": string,
+        "username": string,
         "email": string,
         "profile_image": Object[Image],
     }
@@ -90,7 +90,7 @@ JWT(JSON Web Token)을 새로 발급받을 때 사용하는 API.
 
 ```
 {
-    "user_name": string,
+    "username": string,
     "email": string,
     "password": string,
 }
@@ -101,8 +101,14 @@ JWT(JSON Web Token)을 새로 발급받을 때 사용하는 API.
 ```
  > 201 Created
 {
-    "is_success": true,
+    "is_success": True,
     "detail": register success,
+}
+
+ > 400 Bad Request
+{
+    "is_success": False,
+    "detail": User exist.,
 }
 ```
 
@@ -122,7 +128,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 ```
  > 200 OK
 {
-    "user_name": string,
+    "username": string,
     "profile_image": Object[Image],
     "followers": int,
     "followings": int,
@@ -138,7 +144,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 ```
 * user verify required.
 {
-    "user_name": string,
+    "username": string,
     "profile_image": Object[Image],
 }
 ```
@@ -148,7 +154,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 ```
  > 200 OK
 {
-    "is_success": true,
+    "is_success": True,
     "detail": profile edit success,
 }
 ```
@@ -168,7 +174,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 ```
  > 204 No Content
 {
-    "is_success": true,
+    "is_success": True,
     "detail": user deleted,
 }
 ```
@@ -189,7 +195,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 ```
  > 200 OK
 {
-    "is_success": true,
+    "is_success": True,
     "detail": user follow success,
 }
 ```
@@ -210,7 +216,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 ```
  > 200 OK
 {
-    "is_success": true,
+    "is_success": True,
     "detail": user unfollow success,
 }
 ```
@@ -230,11 +236,11 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 {
     "followers_list": [
         {
-            "user_name": string,
+            "username": string,
             "profile_image": Object[Image],
         },
         {
-            "user_name": string,
+            "username": string,
             "profile_image": Object[Image],
         },
         ...
@@ -257,11 +263,11 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 {
     "followings_list": [
         {
-            "user_name": string,
+            "username": string,
             "profile_image": Object[Image],
         },
         {
-            "user_name": string,
+            "username": string,
             "profile_image": Object[Image],
         },
         ...
@@ -295,7 +301,7 @@ Post를 작성할 때 사용되는 API.
 ```
  > 201 Created
 {
-    "is_success": true,
+    "is_success": True,
     "detail": post success,
 }
 ```
@@ -386,7 +392,7 @@ Post를 작성할 때 사용되는 API.
 ```
  > 204 No Content
 {
-    "is_success": true,
+    "is_success": True,
     "detail": post delete success,
 }
 ```
@@ -516,7 +522,7 @@ Post를 작성할 때 사용되는 API.
 ```
  > 201 Created
 {
-    "is_success": true,
+    "is_success": True,
     "detail": "comment create success",
 }
 ```
@@ -534,7 +540,7 @@ Post를 작성할 때 사용되는 API.
 ```
  > 200 OK
 {
-    "user_name": string,
+    "username": string,
     "comment_content": string,
     "created_at": Datetime,
 }
@@ -555,12 +561,12 @@ Post를 작성할 때 사용되는 API.
 {
     "comments": [
         {
-            "user_name": string,
+            "username": string,
             "comment_content": string,
             "created_at": Datetime,
         },
         {
-            "user_name": string,
+            "username": string,
             "comment_content": string,
             "created_at": Datetime,
         },
@@ -587,7 +593,7 @@ Post를 작성할 때 사용되는 API.
 ```
  > 200 OK
 {
-    "is_success": true,
+    "is_success": True,
     "detail": "comment edit success"
 }
 ```
@@ -607,7 +613,7 @@ Post를 작성할 때 사용되는 API.
 ```
  > 204 No Content
 {
-    "is_success": true,
+    "is_success": True,
     "detail": "comment delete success"
 }
 ```
@@ -627,7 +633,7 @@ Post를 작성할 때 사용되는 API.
 ```
  > 201 Created
 {
-    "is_success": true,
+    "is_success": True,
     "detail": "post like success"
 }
 ```
@@ -646,7 +652,7 @@ Post를 작성할 때 사용되는 API.
 ```
  > 204 No Content
 {
-    "is_success": true,
+    "is_success": True,
     "detail": "cancel post like success"
 }
 ```
