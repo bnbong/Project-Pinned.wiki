@@ -34,6 +34,7 @@
 
  - Frontend
 1. 페이지 3 구현
+2. UI/UX 다이어그램 정의
 
 ### version 0.5
  - Backend
