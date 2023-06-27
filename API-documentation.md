@@ -35,6 +35,8 @@
         "username": string,
         "email": string,
         "profile_image": Object[Image],
+        "followers": int,
+        "followings": int,
     }
 }
 ```
@@ -131,6 +133,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 ```
  > 200 OK
 {
+    "user_id": string,
     "username": string,
     "profile_image": Object[Image],
     "followers": int,
