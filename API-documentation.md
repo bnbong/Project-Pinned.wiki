@@ -31,6 +31,7 @@
     "refresh_token": string,
 
     "user": {
+        "user_id": string,
         "username": string,
         "email": string,
         "profile_image": Object[Image],
