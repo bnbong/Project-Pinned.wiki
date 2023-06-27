@@ -175,7 +175,7 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 ## User Delete
 유저 탈퇴 시 사용되는 API.   
 본인 계정만 탈퇴 가능.
- > [DELETE] api/v1/user/{user_id}
+ > [DELETE] api/v1/user/{user_id}/withdrawal
  - header
 
 ```
