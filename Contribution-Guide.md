@@ -4,7 +4,7 @@ Project-pinned 프로젝트는 위와 같은 git branching 전략을 준용한�
 
 ## 'main' branch
 
-버저닝 스프린트는 추후 추가 및 공지 예정.
+각 개발단계의 버전 전략은 다음과 같다: [Link](https://github.com/bnbong/Project-Pinned/wiki/Versioning)
 
 예를 들어 version 0.1을 개발하고 있는 상황이라고 가정할 때,
 
@@ -96,6 +96,10 @@ $ git commit -m "[PP-4] 작업내용 (#1)"
 ```
 
 ## 버전 태그 생성
+
+각 개발단계의 버전 전략은 다음과 같다: [Link](https://github.com/bnbong/Project-Pinned/wiki/Versioning)
+
+버전 태그가 붙은 커밋은 상단의 각 버전에서 구현해야하는 기능 구현이 모두 끝나고 나서 그 단계의 마지막 커밋에 태그를 붙여 커밋한다.
 
 버전이름이 들어간 tag를 생성할 때에 다음과 같은 명령어를 차례로 입력한다.
 
