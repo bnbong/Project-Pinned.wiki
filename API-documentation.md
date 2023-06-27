@@ -4,6 +4,10 @@
  - 200 OK: 요청이 성공적으로 처리되었음.
  - 201 Created: 클라이언트가 리소스를 생성하도록 요청했고, 요청이 성공적으로 처리되었음.
  - 204 No Content: 요청이 성공적으로 처리되었지만 응답 본문에 추가적인 콘텐츠가 없음.
+ - 400 Bad Request: 잘못된 자원을 사용하여 API를 호출했을 때 나오는 Err.
+ - 401 Unauthorize: 유저 정보를 파악할 수 없을 때 나오는 Err.(보통 헤더에 유저 access_token을 미포함 혹은 잘못된 형식으로 제공했을 때 나옴)
+ - 404 Not Found: API URL이 잘못되었을 때 나오는 Err.
+ - 500 Internal Server Error: 서버가 작동하지 않을 때 나오는 Err.
 
 # User Application
 ## User Login
@@ -23,7 +27,9 @@
 ```
  > 200 OK
 {
-    "token": string,
+    "access_token": string,
+    "refresh_token": string,
+
     "user": {
         "username": string,
         "email": string,
@@ -47,14 +53,6 @@ JWT(JSON Web Token)을 검증하는데 사용되는 API.
 
 ```
  > 200 OK
-{
-    "token": string,
-    "user": {
-        "username": string,
-        "email": string,
-        "profile_image": Object[Image],
-    }
-}
 ```
 
 ## JWT Refresh
@@ -64,7 +62,7 @@ JWT(JSON Web Token)을 새로 발급받을 때 사용하는 API.
 
 ```
 {
-    "token": string
+    "refresh": string
 }
 ```
 
@@ -73,12 +71,8 @@ JWT(JSON Web Token)을 새로 발급받을 때 사용하는 API.
 ```
  > 200 OK
 {
-    "token": string,
-    "user": {
-        "username": string,
-        "email": string,
-        "profile_image": Object[Image],
-    }
+    "access": string,
+    "refresh": string,
 }
 ```
 
@@ -118,6 +112,14 @@ JWT(JSON Web Token)을 새로 발급받을 때 사용하는 API.
 as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 
  > [GET] api/v1/user/{user_id}/profile
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
  - request
 
 ```
@@ -139,10 +141,17 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 유저의 프로필을 수정하는데 사용되는 API.   
 본인의 프로필만 변경 가능함.
  > [PUT] api/v1/user/{user_id}/profile
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
  - request
 
 ```
-* user verify required.
 {
     "username": string,
     "profile_image": Object[Image],
@@ -163,10 +172,17 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 유저 탈퇴 시 사용되는 API.   
 본인 계정만 탈퇴 가능.
  > [DELETE] api/v1/user/{user_id}
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
  - request
 
 ```
-* user verification required,
 ```
 
  - response
@@ -181,13 +197,19 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 
 ## Follow User
 특정 유저를 팔로우 할 때 사용되는 API.
+여기서, 팔로우할 특정 유저는 {user_id}가 가리키는 유저이다.
  > [POST] api/v1/user/{user_id}/follow
- - request
+ - header
 
 ```
 {
-    "user_id": string,
+    "Authorization": "Bearer <access_token>"
 }
+```
+
+ - request
+
+```
 ```
 
  - response
@@ -202,13 +224,19 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 
 ## Unfollow User
 팔로우한 특정 유저를 언팔로우 할 때 사용되는 API.
+여기서, 언팔로우할 특정 유저는 {user_id}가 가리키는 유저이다.
  > [POST] api/v1/user/{user_id}/unfollow
- - request
+ - header
 
 ```
 {
-    "user_id": string
+    "Authorization": "Bearer <access_token>"
 }
+```
+
+ - request
+
+```
 ```
 
  - response
@@ -224,6 +252,14 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 ## Followers Check
 특정 유저의 팔로워를 확인할 때 사용되는 API.
  > [GET] api/v1/user/{user_id}/followers
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
  - request
 
 ```
@@ -251,6 +287,14 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 ## Followings Check
 특정 유저가 팔로우한 계정들을 확인할 때 사용되는 API.
  > [GET] api/v1/user/{user_id}/followings
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
  - request
 
 ```
@@ -279,6 +323,14 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 ## Make Post
 Post를 작성할 때 사용되는 API.
  > [POST] api/v1/post/{post_id}
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
  - request
 
 ```
@@ -341,6 +393,14 @@ Post를 작성할 때 사용되는 API.
 특정 게시물을 수정할 때 사용되는 API.   
 자신이 작성한 게시물만 수정 가능.
  > [PUT] api/v1/post/{post_id}
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
  - request
 
 ```
@@ -381,6 +441,14 @@ Post를 작성할 때 사용되는 API.
 특정 게시물을 삭제할 때 사용되는 API.   
 자신이 작성한 게시물만 삭제 가능.
  > [DELETE] api/v1/post/{post_id}
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
  - request
 
 ```
@@ -403,6 +471,14 @@ Post를 작성할 때 사용되는 API.
 ***Backend -> trending, following, recommend 포스트들을 불러올 알고리즘 및 cache기능 구현 필요.***
 
  > [GET] api/v1/post/feed
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
  - request
 
 ```
@@ -509,6 +585,14 @@ Post를 작성할 때 사용되는 API.
 ## Make Comment
 댓글을 작성할 때 사용되는 API.
  > [POST] api/v1/post/{post_id}/comments
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
  - request
 
 ```
@@ -579,10 +663,17 @@ Post를 작성할 때 사용되는 API.
 특정 댓글을 수정할 때 사용되는 API.   
 자신이 작성한 댓글만 수정 가능.
  > [PUT] api/v1/post/{post_id}/comments/{comment_id}
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
  - request
 
 ```
-* user verification required.
 {
     "comment_content": string,
 }
@@ -602,10 +693,17 @@ Post를 작성할 때 사용되는 API.
 특정 댓글을 삭제할 때 사용되는 API.   
 자신이 작성한 댓글만 삭제 가능.
  > [DELETE] api/v1/post/{post_id}/comments/{comment_id}
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
  - request
 
 ```
-* user verification required.
 ```
 
  - response
@@ -620,12 +718,18 @@ Post를 작성할 때 사용되는 API.
 
 ## Make Like
 자신이 특정 게시물에 좋아요를 누를 때 사용되는 API.
-
  > [POST] api/v1/post/{post_id}/like
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
  - request
 
 ```
-* user verification required.
 ```
 
  - response
@@ -641,10 +745,17 @@ Post를 작성할 때 사용되는 API.
 ## Cancel Like
 특정 게시물에 눌렀던 좋아요를 취소할 때 사용하는 API.
  > [POST] api/v1/post/{post_id}/unlike
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
  - request
 
 ```
-* user verification required.
 ```
 
  - response
