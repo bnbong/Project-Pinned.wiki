@@ -456,7 +456,6 @@ Post를 작성할 때 사용되는 API.
  - request
 
 ```
-* user verification required.
 ```
 
  - response
@@ -466,6 +465,66 @@ Post를 작성할 때 사용되는 API.
 {
     "is_success": True,
     "detail": post delete success,
+}
+```
+
+## Get User's Posts
+
+특정 유저가 작성한 게시물들을 불러올 때 사용되는 API.
+ > [GET] api/v1/post/{user_id}
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
+ - request
+
+```
+```
+
+ - response
+
+```
+ > 200 OK
+{
+    "user_posts": [
+        {
+            "post_id": int,
+            "user_id": string,
+            "post_title": string,
+            "post_content": string,
+            "post_image": [
+                Object[Image],
+                Object[Image],
+                ...
+            ],
+            "landmark_name": string,
+            "landmark_latitude": float,
+            "landmark_longitude": float,
+            "created_at": Datetime,
+            "likes": int,
+            "comments": int,
+        },
+        {
+            "post_id": int,
+            "user_id": string,
+            "post_title": string,
+            "post_content": string,
+            "post_image": [
+                Object[Image],
+                Object[Image],
+                ...
+            ],
+            "landmark_name": string,
+            "landmark_latitude": float,
+            "landmark_longitude": float,
+            "created_at": Datetime,
+            "likes": int,
+            "comments": int,
+        },
+        ...
+    ]
 }
 ```
 
