@@ -138,7 +138,7 @@ remote main branch에서 파생된 hotfix branch에 문서 변경사항을 업�
 
 # Coding Convention
 
-해당 프로젝트는 Pylint Linter와 Black Formatter를 사용하고 있다.
+백엔드 Django 프로젝트는 Pylint Linter와 Black Formatter를 사용하고 있다.
 
 프로젝트 소스 폴더의 setup.cfg파일에 저장되어 있는 linter configuration과 test configuration을 바탕으로 작업 및 테스트 환경이 정의된다.
 
@@ -150,6 +150,8 @@ remote main branch에서 파생된 hotfix branch에 문서 변경사항을 업�
 $ black <변경한 소스코드 파일 이름.py>
 ```
 
+프론트엔드의 코딩컨벤션은 추후 추가 예정.
+
 # Issue 발행
 
 테스팅 과정 혹은 따로 추가하고 싶은 기능이나 오류 등을 발견하여 이슈를 발행하고 싶을 때에는 Github repository의 Issues 탭에서 발행한다.
@@ -158,7 +160,7 @@ $ black <변경한 소스코드 파일 이름.py>
 
 이슈 발행 시 팀원에게 반드시 이를 알려야한다.
 
-# DB Schema 수정 사항 반영
+# (Backend) DB Schema 수정 사항 반영
 ```
 # Django Application의 models.py를 변경하여 DB에 반영할 때,
 
@@ -167,12 +169,20 @@ $ cd ~<manage.py가 있는 폴더>
 $ python manage.py makemigrations <Schema가 변경된 Django application 이름>
 $ docker exec -it "project-pinned-web-1" python manage.py migrate // 이때, docker의 postgreSQL DB 컨테이너 "project-pinned-db-1"이 실행중인 상태이어야 한다.
 
-# DB에 새로 정의한 schema가 잘 반영되었는지 확인
+# (Backend) DB에 새로 정의한 schema가 잘 반영되었는지 확인
 
 $ docker exec -it project-pinned-db-1 bin/bash //db 컨테이너로 접속 (with bash terminal)
 $ psql -U pinned -d pinned_db //docker compose 파일에 정의한 postgreSQL user와 db로 바로 접속.
 $ \dt // 모든 table 출력
 $ SELECT * FROM <변경한 table 이름> // 변경한 table의 모든 row 출력.
 $ 이하 직접 확인하고 싶은 컬럼, 테이블은 SQL 명령어를 통해 직접 확인.
+```
+
+# (Backend) django test 라이브러리를 통한 test
+
+```
+# django 기본 제공 기능인 test를 사용,
+
+$ docker exec -it project-pinned-backend-1 python manage.py test
 ```
 
