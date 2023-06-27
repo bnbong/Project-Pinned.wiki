@@ -161,7 +161,7 @@ $ black <변경한 소스코드 파일 이름.py>
 $ black <Django app 디렉토리>/models.py
 $ cd ~<manage.py가 있는 폴더>
 $ python manage.py makemigrations <Schema가 변경된 Django application 이름>
-$ docker exec -it "project-pinned-web-1" python project_pinned/manage.py migrate // 이때, docker의 postgreSQL DB 컨테이너 "project-pinned-db-1"이 실행중인 상태이어야 한다.
+$ docker exec -it "project-pinned-web-1" python manage.py migrate // 이때, docker의 postgreSQL DB 컨테이너 "project-pinned-db-1"이 실행중인 상태이어야 한다.
 
 # DB에 새로 정의한 schema가 잘 반영되었는지 확인
 
