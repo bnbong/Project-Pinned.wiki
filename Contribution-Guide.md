@@ -189,5 +189,13 @@ $ docker exec -it project-pinned-backend-1 python manage.py test // 이때, dock
 # (Backend) django landmark 로더 실행, Landmark DB 인스턴스 생성
 
 ```
+# 다음 명령어를 입력하여 랜드마크 빅데이터의 모든 값을 Landmark 테이블에 반영시킨다.
+
 $ docker exec -it "project-pinned-backend-1" python manage.py landmarkloader media/RB_LANDMARK_INFO_20211231.csv 
+
+# 만약, 내부 동작 로직들이 꼬여 DB migration이 제대로 되지 않아 모든 서비스와 볼륨을 한 번에 삭제해야 한다면,
+
+$ ~ docker-compose.yml이 있는 폴더로 이동
+$ docker compose down --volumes
+$ docker compose up // 다시 도커 컨테이너들을 빌드한다.
 ```
