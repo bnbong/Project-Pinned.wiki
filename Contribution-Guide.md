@@ -164,11 +164,26 @@ $ black <변경한 소스코드 파일 이름.py>
 
 ## Backend Application 빌드 방법
 
-(추가 예정)
+```
+# Django로 작성된 Backend Application을 빌드하려고 할 때,
+
+~~ docker-compose.yml 파일이 있는 폴더로 이동,
+$ docker compose up // frontend, backend, db, cache db를 모두 컨테이너화 시켜서 빌드하는 명령어.
+
+~~ 다른 터미널을 열어서,
+$ docker exec -it "project-pinned-backend-1" python manage.py migrate // 코드로 적혀있는 DB 스키마를 실제 Table로 만드는 명령어.
+```
 
 ## Frontend Application 빌드 방법
 
-(추가 예정)
+```
+# NextJS로 작성된 Frontend Application을 빌드하려고 할 때,
+
+~~ docker-compose.yml 파일이 있는 폴더로 이동,
+$ docker compose up // frontend, backend, db, cache db를 모두 컨테이너화 시켜서 빌드하는 명령어.
+
+(추가 필요)
+```
 
 # Backend 참고 사항
 
@@ -213,4 +228,4 @@ $ docker compose up // 다시 도커 컨테이너들을 빌드한다.
 ```
 
 # Frontend 참고 사항
-
+(추가 필요)
