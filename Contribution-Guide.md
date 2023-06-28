@@ -195,7 +195,7 @@ $ docker exec -it "project-pinned-backend-1" python manage.py landmarkloader med
 
 # 만약, 내부 동작 로직들이 꼬여 DB migration이 제대로 되지 않아 모든 서비스와 볼륨을 한 번에 삭제해야 한다면,
 
-$ ~ docker-compose.yml이 있는 폴더로 이동
+~~ docker-compose.yml이 있는 폴더로 이동,
 $ docker compose down --volumes
 $ docker compose up // 다시 도커 컨테이너들을 빌드한다.
 ```
