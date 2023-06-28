@@ -145,7 +145,7 @@ remote main branch에서 파생된 hotfix branch에 문서 변경사항을 업�
 특정 소스코드를 작업하고 나면 터미널에 다음과 같이 입력하여 소스코드의 format을 통일시킨다.
 
 ```
-# 소스코드를 변경하고 나서,
+# (Backend의 경우) 소스코드를 변경하고 나서,
 
 $ black <변경한 소스코드 파일 이름.py>
 ```
@@ -164,6 +164,23 @@ $ black <변경한 소스코드 파일 이름.py>
 
 ## Backend Application 빌드 방법
 
+### Requirements
+ - .env 파일   
+.env 파일의 위치는 다음과 같이 존재해야 한다.
+
+```
+├── project_pinned (backend sources)
+│   ├── project_pinned (sources)
+│   │   └── source files ...
+│   ├── Dockerfile (백엔드 앱 컨테이너 빌드 파일)
+│   ├── manage.py
+│   ├── setup.cfg (linter or test env configurations)
+│   ├── requirements.txt (백엔드 프로젝트 의존성 파일)
+│   └── .env (개발자 각자 반드시 개인적으로 받아야 하는 파일)
+```
+
+ - 명령어 입력   
+
 ```
 # Django로 작성된 Backend Application을 빌드하려고 할 때,
 
@@ -176,6 +193,16 @@ $ docker exec -it "project-pinned-backend-1" python manage.py landmarkloader med
 ```
 
 ## Frontend Application 빌드 방법
+
+### Requirements
+ - .env 파일   
+.env 파일의 위치는 다음과 같이 존재해야 한다.
+
+```
+├── (디렉토리 트리 추가 필요)
+```
+
+ - 명령어 입력   
 
 ```
 # NextJS로 작성된 Frontend Application을 빌드하려고 할 때,
