@@ -172,6 +172,7 @@ $ docker compose up // frontend, backend, db, cache db를 모두 컨테이너화
 
 ~~ 다른 터미널을 열어서,
 $ docker exec -it "project-pinned-backend-1" python manage.py migrate // 코드로 적혀있는 DB 스키마를 실제 Table로 만드는 명령어.
+$ docker exec -it "project-pinned-backend-1" python manage.py landmarkloader media/RB_LANDMARK_INFO_20211231.csv // 빅데이터에 있는 랜드마크 정보를 DB에 반영하는 명령어.
 ```
 
 ## Frontend Application 빌드 방법
