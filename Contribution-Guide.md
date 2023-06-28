@@ -186,3 +186,8 @@ $ 이하 직접 확인하고 싶은 컬럼, 테이블은 SQL 명령어를 통해
 $ docker exec -it project-pinned-backend-1 python manage.py test // 이때, docker의 postgreSQL DB 컨테이너 "project-pinned-db-1"이 실행중인 상태이어야 한다.
 ```
 
+# (Backend) django landmark 로더 실행, Landmark DB 인스턴스 생성
+
+```
+$ docker exec -it "project-pinned-backend-1" python manage.py landmarkloader media/RB_LANDMARK_INFO_20211231.csv 
+```
