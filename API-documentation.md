@@ -141,6 +141,50 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 }
 ```
 
+## Search User
+유저를 검색하는데 사용되는 API.
+ > [GET] api/v1/user/search
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
+ - request
+
+```
+{
+    "username": string,
+}
+```
+
+ - response
+
+```
+ > 200 OK
+{
+    "searched_users": [
+        {
+            "user_id": string,
+            "username": string,
+            "profile_image": Object[Image],
+            "followers": int,
+            "followings": int,
+        },
+        {
+            "user_id": string,
+            "username": string,
+            "profile_image": Object[Image],
+            "followers": int,
+            "followings": int,
+        },
+        ...
+    ]
+}
+```
+
 ## Edit User Profile
 유저의 프로필을 수정하는데 사용되는 API.   
 본인의 프로필만 변경 가능함.
@@ -907,12 +951,25 @@ Post를 작성할 때 사용되는 API.
 ```
  > 200 OK
 {
-    "landmark_name": string,
-    "landmark_latitude": float,
-    "landmark_longitude": float,
-    "landmark_thumbnail": Object[Image],
-    "landmark_likes": int,
-    "landmark_posts": int,
+    "searched_landmarks": [
+        {
+            "landmark_name": string,
+            "landmark_latitude": float,
+            "landmark_longitude": float,
+            "landmark_thumbnail": Object[Image],
+            "landmark_likes": int,
+            "landmark_posts": int,
+        },
+        {
+            "landmark_name": string,
+            "landmark_latitude": float,
+            "landmark_longitude": float,
+            "landmark_thumbnail": Object[Image],
+            "landmark_likes": int,
+            "landmark_posts": int,
+        },
+        ...
+    ]
 }
 ```
 
