@@ -515,7 +515,7 @@ Post를 작성할 때 사용되는 API.
 ## Get User's Posts
 
 특정 유저가 작성한 게시물들을 불러올 때 사용되는 API.
- > [GET] api/v1/post/{user_id}
+ > [GET] api/v1/post/posts/{user_id}
 ```
 {
     "Authorization": "Bearer <access_token>"
