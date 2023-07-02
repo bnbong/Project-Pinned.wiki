@@ -937,13 +937,10 @@ Post를 작성할 때 사용되는 API.
 
 ## Search Landmark
 특정 랜드마크를 검색할 때 사용되는 API.
- > [GET] api/v1/landmark/search
+ > [GET] api/v1/landmark/search?landmark_name=<검색어>
  - request
 
 ```
-{
-    "request_location_name": string
-}
 ```
 
  - response
