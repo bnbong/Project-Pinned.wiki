@@ -385,14 +385,12 @@ Post를 작성할 때 사용되는 API.
 {
     "post_title": string,
     "post_content": string,
-    "post_picture": [
+    "post_image": [
         Object[Image],
         Object[Image],
         ...
     ],
     "landmark_name": string,
-    "landmark_latitude": float,
-    "landmark_longitude": float,
 }
 ```
 
