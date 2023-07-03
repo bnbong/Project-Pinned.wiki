@@ -255,5 +255,22 @@ $ docker compose down --volumes
 $ docker compose up // 다시 도커 컨테이너들을 빌드한다.
 ```
 
+## redis container 접속
+
+```
+# 다음 명령어를 입력하여 redis docker 컨테이너로 접속,
+
+$ docker exec -it project-pinned-redis-1 sh
+$ redis-cli
+
+# redis cache server에서 저장된 모든 값을 보려고 할 때,
+
+$ KEYS *
+
+# redis cache server에서 특정 키 값을 보려고 할 때,
+
+$ get <키 이름>
+```
+
 # Frontend 참고 사항
 (추가 필요)
