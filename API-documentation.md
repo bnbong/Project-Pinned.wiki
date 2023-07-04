@@ -367,6 +367,37 @@ as1qQWnD4lsAA 형식같이 uuid를 가지는 컬럼이다.
 }
 ```
 
+
+## Save user's FCM Device Token
+로그인한 유저의 디바이스에 대한 정보를 Firebase와 연동하여 DB에 저장하는 API.
+ > [POST] api/v1/user/device
+ - header
+
+```
+{
+    "Authorization": "Bearer <access_token>"
+}
+```
+
+ - request
+
+```
+{
+    "fcmToken": string
+}
+```
+
+ - response
+
+```
+ > 200 OK
+{
+    "is_success": True,
+    "detail": "FCM Token saved"
+}
+```
+
+
 # Post Application
 ## Make Post
 Post를 작성할 때 사용되는 API.
