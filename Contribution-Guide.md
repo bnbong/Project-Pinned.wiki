@@ -162,6 +162,27 @@ $ black <변경한 소스코드 파일 이름.py>
 
 # 프로젝트 빌드
 
+## 전체 프로젝트 빌드
+
+### Requirements
+ - .env 파일
+
+.env 파일의 위치는 추후 추가 예정.
+
+
+ - 명령어 입력
+
+```
+# 프로젝트 전체 빌드
+
+$ bash scripts/build.sh
+
+# API 서버 테스트
+
+$ bash scripts/apitest.sh
+```
+
+
 ## Backend Application 빌드 방법
 
 ### Requirements
