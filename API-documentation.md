@@ -41,6 +41,26 @@
 }
 ```
 
+## User Logout
+유저의 로그아웃에 사용되는 API.
+ > [POST] api/v1/user/logout
+ - request
+
+```
+{
+    "refresh": string  // 유저의 refresh token. 로그아웃이 되고 나면 해당 token은 black list db에 업로드 된다.
+}
+```
+
+ - response
+
+```
+ > 200 OK
+{
+    "detail": "Successfully logged out."
+}
+```
+
 ## JWT Verify
 JWT(JSON Web Token)을 검증하는데 사용되는 API.
  > [POST] api/v1/user/token/verify
