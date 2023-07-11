@@ -125,6 +125,8 @@ Github에서 PR을 보낼 때, 자동으로 .github 폴더의 PULL_REQUEST_TEMPL
 
 PR내용을 작성하고 나면 적절한 Assignees를 선택하고, Reviewers에 bnbong(이준혁)을 할당하거나 개인적으로 PR을 올렸다고 연락한다.
 
+Github Actions의 CI action이 정상적으로 완료 되는지 확인한 후 PR을 올린다.
+
 # Documentation Contribution
 기능 개발과 관련되지 않는 단순한 Documentation관련 변경사항을 업데이트하고 싶을 때,
 
@@ -167,15 +169,24 @@ $ black <변경한 소스코드 파일 이름.py>
 ### Requirements
  - .env 파일
 
-.env 파일의 위치는 추후 추가 예정.
+.env 파일의 위치는 메인 README.md의 디렉토리 트리부분에 나와있다.
 
 
  - 명령어 입력
 
 ```
-# 프로젝트 전체 빌드
+# 개발용 프로젝트 빌드
 
-$ bash scripts/build.sh
+$ bash scripts/build_dev.sh
+$ cd front & npm install & npm run build & npm run dev
+
+# 커밋 전 도커 컨테이너 환경에서 테스트
+
+$ bash scripts/build_test.sh
+
+# 배포 서버에서 프로덕션 빌드
+
+$ bash scripts/build_prod.sh
 
 # API 서버 테스트
 
@@ -187,9 +198,10 @@ $ bash scripts/apitest.sh
 
 ### Requirements
  - .env 파일   
-.env 파일의 위치는 다음과 같이 존재해야 한다.
+.env, serviceAccountKey.json 파일의 위치는 다음과 같이 존재해야 한다.
 
 ```
+...
 ├── project_pinned (backend sources)
 │   ├── project_pinned (sources)
 │   │   └── source files ...
@@ -197,7 +209,9 @@ $ bash scripts/apitest.sh
 │   ├── manage.py
 │   ├── setup.cfg (linter or test env configurations)
 │   ├── requirements.txt (백엔드 프로젝트 의존성 파일)
+│   ├── serviceAccountKey.json (개발자 각자 반드시 개인적으로 받아야 하는 파일)
 │   └── .env (개발자 각자 반드시 개인적으로 받아야 하는 파일)
+...
 ```
 
  - 명령어 입력   
@@ -206,11 +220,15 @@ $ bash scripts/apitest.sh
 # Django로 작성된 Backend Application을 빌드하려고 할 때,
 
 ~~ docker-compose.yml 파일이 있는 폴더로 이동,
-$ docker compose up // frontend, backend, db, cache db를 모두 컨테이너화 시켜서 빌드하는 명령어.
+$ docker compose -f docker-compose.yml up // backend, db, cache db를 모두 컨테이너화 시켜서 빌드하는 명령어.
 
 ~~ 다른 터미널을 열어서,
 $ docker exec -it "project-pinned-backend-1" python manage.py migrate // 코드로 적혀있는 DB 스키마를 실제 Table로 만드는 명령어.
 $ docker exec -it "project-pinned-backend-1" python manage.py landmarkloader media/RB_LANDMARK_INFO_20211231.csv // 빅데이터에 있는 랜드마크 정보를 DB에 반영하는 명령어.
+
+또는 
+
+$ bash scripts/build_dev.sh // DB 마이그레이션 및 mock user, post data도 DB에 한번에 반영
 ```
 
 ## Frontend Application 빌드 방법
@@ -220,7 +238,11 @@ $ docker exec -it "project-pinned-backend-1" python manage.py landmarkloader med
 .env 파일의 위치는 다음과 같이 존재해야 한다.
 
 ```
-├── (디렉토리 트리 추가 필요)
+...
+│   ├── .dockerignore
+│   ├── .env (개발자 각자 반드시 개인적으로 받아야 하는 파일)
+│   ├── .eslintrc.json
+...
 ```
 
  - 명령어 입력   
@@ -228,10 +250,10 @@ $ docker exec -it "project-pinned-backend-1" python manage.py landmarkloader med
 ```
 # NextJS로 작성된 Frontend Application을 빌드하려고 할 때,
 
-~~ docker-compose.yml 파일이 있는 폴더로 이동,
-$ docker compose up // frontend, backend, db, cache db를 모두 컨테이너화 시켜서 빌드하는 명령어.
-
-(추가 필요)
+$ cd front
+$ npm install (프로젝트에 .next, node_modules 폴더가 없을 때)
+$ npm run build (프로젝트에 .next, node_modules 폴더가 없을 때)
+$ npm run dev
 ```
 
 # Backend 참고 사항
@@ -260,6 +282,10 @@ $ 이하 직접 확인하고 싶은 컬럼, 테이블은 SQL 명령어를 통해
 # django 기본 제공 기능인 test를 사용,
 
 $ docker exec -it project-pinned-backend-1 python manage.py test // 이때, docker의 postgreSQL DB 컨테이너 "project-pinned-db-1"이 실행중인 상태이어야 한다.
+
+또는
+
+$ bash scripts/apitest.sh // coverage report도 함께 보여준다.
 ```
 
 ## django landmark 로더 실행, Landmark DB 인스턴스 생성
@@ -294,4 +320,7 @@ $ get <키 이름>
 ```
 
 # Frontend 참고 사항
-(추가 필요)
+
+## 프로덕션 빌드용 프론트앤드 이미지 빌드
+
+ - components/axiosBaseUrl.js의 baseURL 부분을 localhost가 아니라 실제 서버 DNS으로 변경한 후 빌드해야한다.
