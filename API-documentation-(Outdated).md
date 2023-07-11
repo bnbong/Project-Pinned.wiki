@@ -1,5 +1,3 @@
-# API Documentation (Outdated)
-
 정확한 API 엔드포인트 확인 및 테스팅은 다음 Link에서 확인할 수 있다.
 
 [LINK](https://mypinnedlandmark.bnbong.tk/api/swagger)
